@@ -87,9 +87,14 @@ What more than one kind of rule needs lives once in `shared/`: the scripts, the 
 ## Development
 
 ```sh
-devbox run -- task check   # shellcheck and the tests
+devbox run -- task setup   # once after cloning: turn on the git pre-commit hook
+devbox run -- task check   # ShellCheck and every shunit2 test, failing on any problem
 devbox run -- task test    # just the shunit2 tests, or the files given after --
 ```
+
+Before each commit the hook runs `task pre-commit`: ShellCheck and the tests of `publish.sh`, in a few seconds. The other tests take much longer, so only `task check` and `task test` run them; run `task check` before committing a change they cover. Stage everything first (`git add -A`): the hook refuses a commit that leaves changes unstaged or files untracked. The skills are live from this checkout through their links in `~/.claude/skills`, so the hook is what keeps a broken script out of every session.
+
+To run parallel Claude Code sessions, each in its own worktree, start each with `task agent:start` from the repository root. That needs the agent-worktrees repository checked out at `~/projects/agent-worktrees`; the other tasks work without it.
 
 The tests in `tests/` run the scripts through the skill's folder, as they're installed, with stub `docker`, `curl`, `github` and `packagist` commands, so they need no Docker, network or credentials.
 
