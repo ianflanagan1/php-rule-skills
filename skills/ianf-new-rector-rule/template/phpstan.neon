@@ -1,1 +1,13 @@
-../../../shared/template/phpstan.neon
+parameters:
+    level: 9
+    checkMissingOverrideMethodAttribute: true
+    # Rector's bootstrap.php loads its own autoloader when it is first asked for a class, which declares
+    # DocumentedRuleInterface, then includes the file of the class asked for without checking: PHPStan
+    # crashes with "Cannot redeclare interface" when that interface is the first it asks for, as when
+    # only a test has changed since the last run. Loading the autoloader first means it never asks.
+    bootstrapFiles:
+        - vendor/rector/rector/vendor/autoload.php
+    # The fixtures in tests/Fixture are .php.inc files, which PHPStan doesn't analyse
+    paths:
+        - src
+        - tests

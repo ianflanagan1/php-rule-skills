@@ -77,10 +77,10 @@ Template dotfiles are stored as `_gitignore`, `_gitattributes` and `_github/`, s
 
 ## Shared files
 
-What more than one kind of rule needs lives once in `shared/`: the scripts, the Docker image, and the template files that don't depend on the tool (licence, dotfiles, PHPUnit, Pint, Infection and CI config, and the PHPStan config the Rector and PHP-CS-Fixer packages share). Each skill links to them from its own `scripts/`, `docker` and `template/`, and keeps beside them what's specific to its kind of rule:
+What more than one kind of rule needs lives once in `shared/`: the scripts, the Docker image, and the template files that don't depend on the tool (licence, dotfiles, Pint, Infection and CI config, and the PHPUnit config the PHPStan and PHP-CS-Fixer packages share). Each skill links to them from its own `scripts/`, `docker` and `template/`, and keeps beside them what's specific to its kind of rule:
 
 - `scripts/rule-kind.sh`, which `lib.sh` sources: the package prefix, namespace root, packages directory, class suffix, fixture directory and the placeholders left for Claude, plus `scaffold_todo` and `rule_kind_checks`, the checks only that kind needs (for PHPStan, that the README documents exactly the rule's error identifiers; for Rector and PHP-CS-Fixer, `lib.sh`'s `check_before_after_fixtures`: every fixture is a `.php.inc` file and there's at least one the rule changes and one it leaves alone).
-- the rest of `template/`: `composer.json`, the README, the stubs, and the PHPStan config where it's the tool's own.
+- the rest of `template/`: `composer.json`, the README, the stubs, the PHPStan config, and the PHPUnit config where it's the tool's own.
 
 `scaffold.sh` copies the template with its links followed. To vendor a skill, copy it with `cp -RL` so the links become real files.
 

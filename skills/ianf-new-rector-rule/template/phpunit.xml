@@ -1,1 +1,20 @@
-../../../shared/template/phpunit.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- bootstrap: loads the rule's classes before any test, so Infection's mutants of them are the ones that run (see tests/bootstrap.php) -->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/bootstrap.php"
+         colors="true"
+         failOnDeprecation="true"
+         failOnNotice="true"
+         failOnWarning="true"
+         >
+    <php>
+        <!-- The rule tests build PHPStan's DI container in-process, which needs more than PHP's default -->
+        <ini name="memory_limit" value="512M"/>
+    </php>
+    <testsuites>
+        <testsuite name="rules">
+            <directory>tests</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>

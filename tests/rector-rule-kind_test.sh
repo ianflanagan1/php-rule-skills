@@ -33,6 +33,18 @@ test_scaffold_copies_the_shared_template_files_as_regular_files() {
     assertEquals '' "$(find "$dir" -type l)"
 }
 
+test_scaffold_loads_the_rules_classes_before_phpunit_runs_any_test() {
+    bash "$rector_scripts/scaffold.sh" foo-bar 'A Rector rule that changes foo.' >/dev/null 2>&1
+    dir=$RECTOR_RULES_DIR/foo-bar
+    assertContains "$(cat "$dir/phpunit.xml")" 'bootstrap="tests/bootstrap.php"'
+    assertTrue "no tests/bootstrap.php" "[ -f '$dir/tests/bootstrap.php' ]"
+}
+
+test_scaffold_loads_rectors_autoloader_before_phpstan_starts() {
+    bash "$rector_scripts/scaffold.sh" foo-bar 'A Rector rule that changes foo.' >/dev/null 2>&1
+    assertContains "$(cat "$RECTOR_RULES_DIR/foo-bar/phpstan.neon")" '- vendor/rector/rector/vendor/autoload.php'
+}
+
 test_scaffold_leaves_the_placeholders_only_claude_can_fill() {
     out=$(bash "$rector_scripts/scaffold.sh" foo-bar 'A Rector rule that changes foo.')
     # __DIR__ is PHP's own constant, in the test and its config
