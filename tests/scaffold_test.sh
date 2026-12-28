@@ -30,6 +30,15 @@ test_fills_the_description_and_year() {
     assertContains "$(cat "$dir/LICENSE")" "Copyright (c) $(date +%Y) Ian Flanagan"
 }
 
+test_fails_the_tests_on_every_issue_phpunit_reports_except_a_skipped_test() {
+    scaffold foo-bar
+    phpunit=$(cat "$PHPSTAN_RULES_DIR/foo-bar/phpunit.xml")
+    for setting in beStrictAboutOutputDuringTests displayDetailsOnAllIssues failOnDeprecation failOnEmptyTestSuite failOnIncomplete failOnNotice failOnPhpunitDeprecation failOnPhpunitNotice failOnPhpunitWarning failOnRisky failOnWarning; do
+        assertContains "$phpunit" "$setting=\"true\""
+    done
+    assertNotContains "$phpunit" 'failOnSkipped'
+}
+
 test_leaves_the_placeholders_only_claude_can_fill() {
     scaffold foo-bar
     dir=$PHPSTAN_RULES_DIR/foo-bar
