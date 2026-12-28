@@ -40,6 +40,13 @@ test_scaffold_loads_the_rules_classes_before_phpunit_runs_any_test() {
     assertTrue "no tests/bootstrap.php" "[ -f '$dir/tests/bootstrap.php' ]"
 }
 
+test_scaffold_fails_a_test_that_prints_rectors_warning() {
+    bash "$rector_scripts/scaffold.sh" foo-bar 'A Rector rule that changes foo.' >/dev/null 2>&1
+    phpunit=$(cat "$RECTOR_RULES_DIR/foo-bar/phpunit.xml")
+    assertContains "$phpunit" 'beStrictAboutOutputDuringTests="true"'
+    assertContains "$phpunit" 'failOnRisky="true"'
+}
+
 test_scaffold_loads_rectors_autoloader_before_phpstan_starts() {
     bash "$rector_scripts/scaffold.sh" foo-bar 'A Rector rule that changes foo.' >/dev/null 2>&1
     assertContains "$(cat "$RECTOR_RULES_DIR/foo-bar/phpstan.neon")" '- vendor/rector/rector/vendor/autoload.php'

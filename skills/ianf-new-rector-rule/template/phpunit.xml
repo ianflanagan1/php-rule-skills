@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- beStrictAboutOutputDuringTests: Rector echoes a warning when a fixture the rule must leave alone still reports it applied, so that output fails the test -->
 <!-- bootstrap: loads the rule's classes before any test, so Infection's mutants of them are the ones that run (see tests/bootstrap.php) -->
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
          bootstrap="tests/bootstrap.php"
          colors="true"
+         beStrictAboutOutputDuringTests="true"
+         failOnRisky="true"
          failOnDeprecation="true"
          failOnNotice="true"
          failOnWarning="true"
