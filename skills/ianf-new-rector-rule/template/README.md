@@ -31,7 +31,7 @@ To leave a file alone, skip the rule for it in `rector.php`: `->withSkip([__PASC
 composer install
 vendor/bin/phpunit
 vendor/bin/phpstan analyse
-vendor/bin/pint --test
+vendor/bin/php-cs-fixer check --show-progress none --diff
 vendor/bin/infection --with-uncovered --show-mutations=0
 ```
 

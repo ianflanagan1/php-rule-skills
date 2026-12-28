@@ -2,7 +2,7 @@
 #
 # Runs every check a rule package must pass before it's committed or published: no unfilled
 # template placeholders, the checks in rule-kind.sh for this kind of rule, a valid
-# composer.json, PHPUnit, PHPStan, Pint and Infection.
+# composer.json, PHPUnit, PHPStan, PHP-CS-Fixer and Infection.
 #
 # Usage: check.sh <package-dir>
 #
@@ -36,7 +36,7 @@ status=0
 in_container "$dir" composer validate --strict --no-check-version --quiet || { echo "check: composer.json is invalid" >&2; status=1; }
 in_container "$dir" vendor/bin/phpunit --colors=never || status=1
 in_container "$dir" vendor/bin/phpstan analyse --no-progress || status=1
-in_container "$dir" vendor/bin/pint --test || status=1
+in_container "$dir" vendor/bin/php-cs-fixer check --show-progress none --diff || status=1
 # Only once the tests pass: Infection refuses to run against failing ones
 [ $status -ne 0 ] || in_container "$dir" vendor/bin/infection --threads=max --no-progress --with-uncovered --show-mutations=0 || status=1
 

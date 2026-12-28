@@ -11,10 +11,10 @@ test_a_filled_package_passes() {
     assertContains "$out" 'check: all passed'
 }
 
-test_runs_composer_validate_phpunit_phpstan_pint_and_infection_in_docker() {
+test_runs_composer_validate_phpunit_phpstan_php_cs_fixer_and_infection_in_docker() {
     dir=$(filled_package foo-bar)
     bash "$scripts/check.sh" "$dir" >/dev/null 2>&1
-    for tool in 'composer validate' vendor/bin/phpunit 'vendor/bin/phpstan analyse' 'vendor/bin/pint --test' vendor/bin/infection; do
+    for tool in 'composer validate' vendor/bin/phpunit 'vendor/bin/phpstan analyse' 'vendor/bin/php-cs-fixer check' vendor/bin/infection; do
         assertTrue "didn't run $tool" "called '$tool'"
     done
 }
@@ -70,7 +70,7 @@ test_every_identifier_documented_passes() {
 
 test_a_failing_tool_fails_the_check_after_the_other_tools_run() {
     dir=$(filled_package foo-bar)
-    fail_when vendor/bin/pint
+    fail_when vendor/bin/php-cs-fixer
     out=$(bash "$scripts/check.sh" "$dir" 2>&1)
     assertEquals 1 $?
     assertNotContains "$out" 'all passed'

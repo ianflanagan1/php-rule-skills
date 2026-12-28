@@ -45,7 +45,8 @@ test_leaves_the_placeholders_only_claude_can_fill() {
     assertContains "$(cat "$dir/src/FooBarRule.php")" '__RULE_DOC__'
     assertContains "$(cat "$dir/README.md")" '__WHAT_IT_REPORTS__'
     assertContains "$(cat "$dir/README.md")" '__IDENTIFIER__'
-    remaining=$(grep --recursive --only-matching --no-filename --extended-regexp '__[A-Z_]+__' "$dir" | sort --unique | tr '\n' ' ')
+    # __DIR__ is PHP's own constant, in PHP-CS-Fixer's config
+    remaining=$(grep --recursive --only-matching --no-filename --extended-regexp '__[A-Z_]+__' "$dir" | grep --invert-match --line-regexp __DIR__ | sort --unique | tr '\n' ' ')
     assertEquals '__IDENTIFIER__ __RULE_DOC__ __WHAT_IT_REPORTS__ ' "$remaining"
 }
 

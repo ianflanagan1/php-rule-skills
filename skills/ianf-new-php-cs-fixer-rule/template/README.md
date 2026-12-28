@@ -35,7 +35,7 @@ To leave a file alone, exclude it from your config's finder: `->setFinder(Finder
 composer install
 vendor/bin/phpunit
 vendor/bin/phpstan analyse
-vendor/bin/pint --test
+vendor/bin/php-cs-fixer check --show-progress none --diff
 vendor/bin/infection --with-uncovered --show-mutations=0
 ```
 

@@ -46,7 +46,7 @@ Fill in the stub `src/<Pascal>Rule.php`, which `rules.neon` already registers: n
 ## 6. Check
 
 1. Fill the README's `__WHAT_IT_REPORTS__` (with a short reported/preferred example) and `__IDENTIFIER__`. With several identifiers, name each in its own `@phpstan-ignore` example.
-2. Run `check.sh <dir>` and fix what it reports until it prints `check: all passed`. It fails on unfilled placeholders, README identifiers that don't match the rule's, an invalid `composer.json`, failing tests, PHPStan errors, Pint issues, and any mutant Infection generates that the tests don't kill.
+2. Run `check.sh <dir>` and fix what it reports until it prints `check: all passed`. It fails on unfilled placeholders, README identifiers that don't match the rule's, an invalid `composer.json`, failing tests, PHPStan errors, PHP-CS-Fixer issues, and any mutant Infection generates that the tests don't kill.
 3. For each escaped or uncovered mutant, find the behaviour it breaks and add a test for it. Only when a mutant can't change behaviour, ignore it in `infection.json5`, keeping `"@default": true` so the other mutators still run, with a comment saying why:
 
    ```json5

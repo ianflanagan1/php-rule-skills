@@ -27,7 +27,7 @@ test_scaffold_creates_the_fixture_directory() {
 test_scaffold_copies_the_shared_template_files_as_regular_files() {
     bash "$rector_scripts/scaffold.sh" foo-bar 'A Rector rule that changes foo.' >/dev/null 2>&1
     dir=$RECTOR_RULES_DIR/foo-bar
-    for file in LICENSE .gitignore .gitattributes pint.json infection.json5 phpunit.xml .github/workflows/ci.yml; do
+    for file in LICENSE .gitignore .gitattributes .php-cs-fixer.php infection.json5 phpunit.xml .github/workflows/ci.yml; do
         assertTrue "no $file" "[ -f '$dir/$file' ]"
     done
     assertEquals '' "$(find "$dir" -type l)"

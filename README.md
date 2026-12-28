@@ -12,7 +12,7 @@ A convention that's only written down gets broken; a PHPStan, Rector or PHP-CS-F
 
 1. Settles a package name with you. It's permanent once on Packagist.
 2. Probes PHPStan's actual behaviour before encoding any assumption about it.
-3. Scaffolds the package with `scripts/scaffold.sh` from `template/`: stubs for the rule and its test, Composer, PHPUnit, PHPStan, Pint, Infection and CI config, licence and README.
+3. Scaffolds the package with `scripts/scaffold.sh` from `template/`: stubs for the rule and its test, Composer, PHPUnit, PHPStan, PHP-CS-Fixer, Infection and CI config, licence and README.
 4. Writes behaviour-named `RuleTestCase` tests with one fixture each and sees them fail.
 5. Writes the rule, then runs `scripts/check.sh` until everything passes, including Infection with every mutant killed.
 6. Commits and tags `v0.1.0` with `scripts/release.sh`.
@@ -66,18 +66,18 @@ To change the vendor, edit `VENDOR` in `shared/scripts/scaffold.sh`; for the aut
 
 ```sh
 scripts/scaffold.sh <name> "<description>"   # new package from the template
-scripts/check.sh <package-dir>               # placeholders, the rule kind's checks, composer validate, PHPUnit, PHPStan, Pint, Infection
+scripts/check.sh <package-dir>               # placeholders, the rule kind's checks, composer validate, PHPUnit, PHPStan, PHP-CS-Fixer, Infection
 scripts/release.sh <package-dir>             # check, first commit, tag v0.1.0
 scripts/publish.sh <package-dir>             # GitHub repo and Packagist
 ```
 
 Each skill's `allowed-tools` allows all four, so Claude runs them without asking. `scripts/lib.sh` holds what they share.
 
-Template dotfiles are stored as `_gitignore`, `_gitattributes` and `_github/`, so they don't act on this repo, and the stubs with `__PASCAL__` in their names; `scaffold.sh` renames them.
+Template dotfiles are stored as `_gitignore`, `_gitattributes`, `_php-cs-fixer.php` and `_github/`, so they don't act on this repo, and the stubs with `__PASCAL__` in their names; `scaffold.sh` renames them.
 
 ## Shared files
 
-What more than one kind of rule needs lives once in `shared/`: the scripts, the Docker image, and the template files that don't depend on the tool (licence, dotfiles, Pint, Infection and CI config, and the PHPUnit config the PHPStan and PHP-CS-Fixer packages share). Each skill links to them from its own `scripts/`, `docker` and `template/`, and keeps beside them what's specific to its kind of rule:
+What more than one kind of rule needs lives once in `shared/`: the scripts, the Docker image, and the template files that don't depend on the tool (licence, dotfiles, PHP-CS-Fixer, Infection and CI config, and the PHPUnit config the PHPStan and PHP-CS-Fixer packages share). Each skill links to them from its own `scripts/`, `docker` and `template/`, and keeps beside them what's specific to its kind of rule:
 
 - `scripts/rule-kind.sh`, which `lib.sh` sources: the package prefix, namespace root, packages directory, class suffix, fixture directory and the placeholders left for Claude, plus `scaffold_todo` and `rule_kind_checks`, the checks only that kind needs (for PHPStan, that the README documents exactly the rule's error identifiers; for Rector and PHP-CS-Fixer, `lib.sh`'s `check_before_after_fixtures`: every fixture is a `.php.inc` file and there's at least one the rule changes and one it leaves alone).
 - the rest of `template/`: `composer.json`, the README, the stubs, the PHPStan config, and the PHPUnit config where it's the tool's own.

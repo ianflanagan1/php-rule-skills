@@ -1,0 +1,1 @@
+../../../shared/template/_php-cs-fixer.php

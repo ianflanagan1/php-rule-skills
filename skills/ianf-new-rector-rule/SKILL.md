@@ -46,7 +46,7 @@ Fill in the stub `src/<Pascal>Rector.php`: list the node classes the rule inspec
 ## 6. Check
 
 1. Fill the README's `__WHAT_IT_CHANGES__` with the same before/after example and the cases it leaves alone.
-2. Run `check.sh <dir>` and fix what it reports until it prints `check: all passed`. It fails on unfilled placeholders, a file in `tests/Fixture/` that isn't `.php.inc` (the test would skip it), no fixture the rule changes or none it leaves alone, an invalid `composer.json`, failing tests, PHPStan errors, Pint issues, and any mutant Infection generates that the tests don't kill.
+2. Run `check.sh <dir>` and fix what it reports until it prints `check: all passed`. It fails on unfilled placeholders, a file in `tests/Fixture/` that isn't `.php.inc` (the test would skip it), no fixture the rule changes or none it leaves alone, an invalid `composer.json`, failing tests, PHPStan errors, PHP-CS-Fixer issues, and any mutant Infection generates that the tests don't kill.
 3. For each escaped or uncovered mutant, find the behaviour it breaks and add a fixture for it. Only when a mutant can't change behaviour, ignore it in `infection.json5`, keeping `"@default": true` so the other mutators still run, with a comment saying why:
 
    ```json5
