@@ -8,6 +8,11 @@
 # line contains a string given to fail_when; curl, which scaffold.sh uses to ask Packagist
 # whether a name is taken, fails unless its URL contains a string given to on_packagist.
 
+# Git gives a hook that runs in a worktree the repository's own GIT_DIR, which would send the
+# git commands of a test, and of the scripts it runs, to that repository, not the sandbox's.
+unset GIT_AUTHOR_DATE GIT_AUTHOR_NAME GIT_AUTHOR_EMAIL GIT_COMMITTER_DATE GIT_COMMITTER_NAME \
+    GIT_COMMITTER_EMAIL GIT_INDEX_FILE GIT_DIR GIT_WORK_TREE GIT_PREFIX GIT_EDITOR
+
 root=$(cd "$(dirname "$0")/.." && pwd)
 skill=$root/skills/ianf-new-phpstan-rule
 scripts=$skill/scripts
