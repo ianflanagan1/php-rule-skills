@@ -23,10 +23,10 @@ Each package is created in `~/projects/php/phpstan-rules/<name>/` as an independ
 
 | | Example |
 |---|---|
-| Directory | `inferable-var-tag-name` |
-| Package and GitHub repo | `ianflanagan1/phpstan-inferable-var-tag-name` |
-| Namespace | `IanFlanagan\PhpstanRules\InferableVarTagName` |
-| Rule class | `InferableVarTagNameRule` |
+| Directory | `no-inferable-var-tag-names` |
+| Package and GitHub repo | `ianflanagan1/phpstan-no-inferable-var-tag-names` |
+| Namespace | `IanFlanagan\PhpstanRules\NoInferableVarTagNames` |
+| Rule class | `NoInferableVarTagNamesRule` |
 
 `/ianf-new-rector-rule <what the rule should change>` follows the same steps, with Rector's `AbstractRectorTestCase` in step 4: one `.php.inc` fixture per behaviour in `tests/Fixture/`, holding the code before and after the rule, or only the code it must leave alone. Each package is created in `~/projects/php/rector-rules/<name>/`; set `RECTOR_RULES_DIR` to use another directory.
 

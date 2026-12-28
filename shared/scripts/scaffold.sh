@@ -6,7 +6,7 @@
 #
 # Usage: scaffold.sh <name> <description>
 #
-#   name         kebab-case, e.g. inferable-var-tag-name. Becomes the directory <name>, the
+#   name         kebab-case, e.g. no-inferable-var-tag-names. Becomes the directory <name>, the
 #                package ianflanagan1/<prefix>-<name>, the namespace <root>\<PascalName> and
 #                the rule class <PascalName><suffix>, with the prefix, root and suffix from
 #                rule-kind.sh. Its snake_case form fills __SNAKE__ in the template.

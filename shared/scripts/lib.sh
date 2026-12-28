@@ -10,12 +10,12 @@
 
 IMAGE=ianf-php-rule
 
-# The PascalCase form of a kebab-case name: inferable-var-tag-name → InferableVarTagName
+# The PascalCase form of a kebab-case name: no-inferable-var-tag-names → NoInferableVarTagNames
 pascal_case() {
     perl -pe 's/(?:^|-)(.)/\U$1/g' <<<"$1"
 }
 
-# The snake_case form of a kebab-case name: inferable-var-tag-name → inferable_var_tag_name
+# The snake_case form of a kebab-case name: no-inferable-var-tag-names → no_inferable_var_tag_names
 snake_case() {
     echo "${1//-/_}"
 }

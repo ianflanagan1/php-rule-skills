@@ -13,7 +13,7 @@ Build one PHPStan rule as its own package in `~/projects/php/phpstan-rules/<name
 
 ## 1. Settle the name and description
 
-- **Name:** kebab-case, naming what the rule reports or enforces, e.g. `inferable-var-tag-name`. It becomes the package `ianflanagan1/phpstan-<name>`, which is permanent once on Packagist. Unless the user gave one, propose one or two and wait for their choice.
+- **Name:** kebab-case, `no-` then the code the rule reports, e.g. `no-inferable-var-tag-names`, or `only-` then the one form it allows, e.g. `only-promoted-parameters-in-constructors`. Claim no more than the rule reports: where it allows some cases or checks only some places, say so in the name, e.g. `no-extends-except-php-exceptions-and-listed-parents`. It becomes the package `ianflanagan1/phpstan-<name>`, which is permanent once on Packagist. Unless the user gave one, propose one or two and wait for their choice.
 - **Description:** one sentence, starting "A PHPStan rule that reports …". It also becomes the body of the package's first commit.
 
 ## 2. Find out what PHPStan actually does
