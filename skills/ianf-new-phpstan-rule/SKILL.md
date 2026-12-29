@@ -13,7 +13,11 @@ Build one PHPStan rule as its own package in `~/projects/php/phpstan-rules/<name
 
 ## 1. Settle the name and description
 
-- **Name:** kebab-case, `no-` then the code the rule reports, e.g. `no-inferable-var-tag-names`, or `only-` then the one form it allows, e.g. `only-promoted-parameters-in-constructors`. Claim no more than the rule reports: where it allows some cases or checks only some places, say so in the name, e.g. `no-extends-except-php-exceptions-and-listed-parents`. It becomes the package `ianflanagan1/phpstan-<name>`, which is permanent once on Packagist. Unless the user gave one, propose one or two and wait for their choice.
+- **Name:** kebab-case, `no-` then the code the rule reports, e.g. `no-inferable-var-tag-names`, or `only-` then the one form it allows, e.g. `only-promoted-parameters-in-constructors`. It becomes the package `ianflanagan1/phpstan-<name>`, which is permanent once on Packagist. Unless the user gave one, propose one or two and wait for their choice.
+- **Testing the name:** before proposing a name, or accepting the user's, write down from the name alone what someone would expect the rule to report and to leave alone. Compare that with the description, and change the name where they differ. Then check that it:
+  - **says everything the rule does, and nothing it doesn't:** each kind of code it reports, and any limit on where it applies or case it allows: `no-array-walk-or-iterator-apply`, not `no-array-walks`; `no-false-in-union-return-types`, not `no-false-in-union-types`; `no-extends-except-php-exceptions-and-listed-parents`;
+  - **uses no word that only the README explains**, such as "malformed" or "misnamed", which don't say what is wrong;
+  - **drops no word to be shorter.** Length is no reason to lose meaning.
 - **Description:** one sentence, starting "A PHPStan rule that reports …". It also becomes the body of the package's first commit.
 
 ## 2. Find out what PHPStan actually does
@@ -58,6 +62,8 @@ Fill in the stub `src/<Pascal>Rule.php`, which `rules.neon` already registers: n
    ```
 
 ## 7. Commit and tag
+
+The rule's scope may have changed while you built it, so first test the name again, as in step 1, against what the README now says. If it no longer fits, propose a new one, and once the user agrees, change it everywhere before committing: the directory, package, namespace, class and file names, identifiers and README. After publishing, the name is permanent.
 
 ```sh
 bash "${CLAUDE_SKILL_DIR}/scripts/release.sh" <dir>

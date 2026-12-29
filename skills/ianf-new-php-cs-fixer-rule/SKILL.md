@@ -14,6 +14,10 @@ Build one PHP-CS-Fixer rule as its own package in `~/projects/php/php-cs-fixer-r
 ## 1. Settle the name and description
 
 - **Name:** kebab-case, naming the change the rule makes, e.g. `die-to-exit`. It becomes the package `ianflanagan1/php-cs-fixer-<name>`, the class `<PascalName>Fixer` and the rule `IanFlanagan/<snake_name>` that configs turn on, and the package name is permanent once on Packagist. Unless the user gave one, propose one or two and wait for their choice.
+- **Testing the name:** before proposing a name, or accepting the user's, write down from the name alone what someone would expect the rule to change and to leave alone. Compare that with the description, and change the name where they differ. Then check that it:
+  - **says everything the rule does, and nothing it doesn't:** each kind of code it changes, each effect it has on it, and any limit on where it applies. A rule that adds names, removes them and reorders arguments says all three: `make-arguments-all-named-or-all-positional-in-parameter-order`, not `name-all-arguments`;
+  - **uses no word that only the README explains**, such as "malformed" or "misnamed", which don't say what is wrong;
+  - **drops no word to be shorter.** Length is no reason to lose meaning.
 - **Description:** one sentence, starting "A PHP-CS-Fixer rule that …". It also becomes the body of the package's first commit.
 
 ## 2. Find out what PHP-CS-Fixer actually does
@@ -66,6 +70,8 @@ Fill in the stub `src/<Pascal>Fixer.php`:
    ```
 
 ## 7. Commit and tag
+
+The rule's scope may have changed while you built it, so first test the name again, as in step 1, against what the README now says. If it no longer fits, propose a new one, and once the user agrees, change it everywhere before committing: the directory, package, namespace, class and file names, the name configs turn on, and README. After publishing, the name is permanent.
 
 ```sh
 bash "${CLAUDE_SKILL_DIR}/scripts/release.sh" <dir>
