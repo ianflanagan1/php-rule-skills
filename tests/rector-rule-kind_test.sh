@@ -33,6 +33,13 @@ test_scaffold_copies_the_shared_template_files_as_regular_files() {
     assertEquals '' "$(find "$dir" -type l)"
 }
 
+test_phpstan_keeps_its_cache_in_the_package() {
+    bash "$rector_scripts/scaffold.sh" foo-bar 'A Rector rule that changes foo.' >/dev/null 2>&1
+    dir=$RECTOR_RULES_DIR/foo-bar
+    assertContains "$(cat "$dir/phpstan.neon")" 'tmpDir: %currentWorkingDirectory%/.phpstan.cache'
+    assertContains "$(cat "$dir/.gitignore")" '/.phpstan.cache/'
+}
+
 test_scaffold_loads_the_rules_classes_before_phpunit_runs_any_test() {
     bash "$rector_scripts/scaffold.sh" foo-bar 'A Rector rule that changes foo.' >/dev/null 2>&1
     dir=$RECTOR_RULES_DIR/foo-bar

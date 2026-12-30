@@ -1,5 +1,6 @@
 parameters:
     level: 9
+    tmpDir: %currentWorkingDirectory%/.phpstan.cache
     checkMissingOverrideMethodAttribute: true
     # The fixtures in tests/Fixture are .php.inc files, which PHPStan doesn't analyse
     paths:

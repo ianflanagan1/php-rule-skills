@@ -39,6 +39,13 @@ test_scaffold_copies_the_shared_template_files_as_regular_files() {
     assertEquals '' "$(find "$dir" -type l)"
 }
 
+test_phpstan_keeps_its_cache_in_the_package() {
+    bash "$cs_fixer_scripts/scaffold.sh" foo-bar 'A PHP-CS-Fixer rule that changes foo.' >/dev/null 2>&1
+    dir=$PHP_CS_FIXER_RULES_DIR/foo-bar
+    assertContains "$(cat "$dir/phpstan.neon")" 'tmpDir: %currentWorkingDirectory%/.phpstan.cache'
+    assertContains "$(cat "$dir/.gitignore")" '/.phpstan.cache/'
+}
+
 test_scaffold_leaves_the_placeholders_only_claude_can_fill() {
     out=$(bash "$cs_fixer_scripts/scaffold.sh" foo-bar 'A PHP-CS-Fixer rule that changes foo.')
     # __DIR__ and __FILE__ are PHP's own constants, in the test

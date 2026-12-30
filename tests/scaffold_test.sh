@@ -59,6 +59,13 @@ test_gives_template_dotfiles_their_real_names() {
     assertEquals '' "$(cd "$dir" && find . -name '_*' -not -path './.git/*')"
 }
 
+test_phpstan_keeps_its_cache_in_the_package() {
+    scaffold foo-bar
+    dir=$PHPSTAN_RULES_DIR/foo-bar
+    assertContains "$(cat "$dir/phpstan.neon")" 'tmpDir: %currentWorkingDirectory%/.phpstan.cache'
+    assertContains "$(cat "$dir/.gitignore")" '/.phpstan.cache/'
+}
+
 test_copies_every_template_file_as_a_regular_file() {
     scaffold foo-bar
     assertEquals '' "$(find "$PHPSTAN_RULES_DIR/foo-bar" -type l)"

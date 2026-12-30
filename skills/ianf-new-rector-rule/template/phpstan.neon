@@ -1,5 +1,6 @@
 parameters:
     level: 9
+    tmpDir: %currentWorkingDirectory%/.phpstan.cache
     checkMissingOverrideMethodAttribute: true
     # Rector's bootstrap.php loads its own autoloader when it is first asked for a class, which declares
     # DocumentedRuleInterface, then includes the file of the class asked for without checking: PHPStan
