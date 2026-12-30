@@ -19,6 +19,12 @@ test_runs_composer_validate_phpunit_phpstan_php_cs_fixer_and_infection_in_docker
     done
 }
 
+test_phpstan_gets_more_memory_than_phps_default_limit() {
+    dir=$(filled_package foo-bar)
+    bash "$scripts/check.sh" "$dir" >/dev/null 2>&1
+    assertTrue "didn't give PHPStan 1 GB" "called 'vendor/bin/phpstan analyse --no-progress --memory-limit=1G'"
+}
+
 test_an_unfilled_placeholder_fails_and_is_shown() {
     dir=$(filled_package foo-bar)
     echo '__WHAT_IT_REPORTS__' >>"$dir/README.md"

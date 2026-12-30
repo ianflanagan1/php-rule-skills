@@ -35,7 +35,7 @@ build_image || die "couldn't build the Docker image"
 status=0
 in_container "$dir" composer validate --strict --no-check-version --quiet || { echo "check: composer.json is invalid" >&2; status=1; }
 in_container "$dir" vendor/bin/phpunit --colors=never || status=1
-in_container "$dir" vendor/bin/phpstan analyse --no-progress || status=1
+in_container "$dir" vendor/bin/phpstan analyse --no-progress --memory-limit=1G || status=1
 in_container "$dir" vendor/bin/php-cs-fixer check --show-progress none --diff || status=1
 # Only once the tests pass: Infection refuses to run against failing ones
 [ $status -ne 0 ] || in_container "$dir" vendor/bin/infection --threads=max --no-progress --with-uncovered --show-mutations=0 || status=1
